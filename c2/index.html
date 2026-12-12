@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept 02 — Pixel Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080A;--fg:#F1EDE4;--dim:#7C7870;--acc:#E24E2B;--lime:#C8F169}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;overflow-x:hidden}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(241,237,228,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(241,237,228,.045) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:0 clamp(20px,6vw,90px)}
+.copy{max-width:520px;position:relative;z-index:2}
+.tag{font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.1em;color:var(--acc);margin-bottom:22px}
+h1{font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:-.03em;margin:0 0 22px}
+h1 em{font-style:italic;color:var(--lime)}
+p.lede{color:#B9B4AA;font-size:16px;line-height:1.7;font-weight:300;max-width:40ch;margin:0}
+.bubble{margin-top:30px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(241,237,228,.16);border-radius:999px;padding:10px 16px;font-family:'Silkscreen',monospace;font-size:11px;color:var(--fg);min-height:42px}
+.bubble i{width:6px;height:6px;background:var(--lime);border-radius:50%;flex:none;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.2}}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;height:100%}
+canvas{image-rendering:pixelated;cursor:crosshair;max-width:100%;height:auto}
+.plate{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);font-family:'Silkscreen',monospace;font-size:10px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+section{position:relative;border-top:1px solid rgba(241,237,228,.1);padding:clamp(50px,8vw,100px) clamp(20px,6vw,90px)}
+section h2{font-weight:400;font-size:clamp(26px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;max-width:18ch}
+section p{color:#B9B4AA;font-weight:300;max-width:60ch;line-height:1.7;margin:0 0 12px}
+.stats{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-family:'Silkscreen',monospace;font-size:26px;color:var(--lime)}
+.stats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:70px;gap:8px}.stage{order:-1;height:auto;padding:20px 0}canvas{width:min(78vw,340px)}.plate{display:none}}
+</style></head><body>
+<div class="grid"></div>
+<div class="hero">
+  <div class="copy">
+    <div class="tag">CONCEPT 02 / PIXEL COMPANION</div>
+    <h1>Ahmed Elrefaie builds systems that <em>answer back.</em></h1>
+    <p class="lede">Oracle APEX and PL/SQL developer, Cairo. Six years of enterprise screens, tuned queries and integrations — with a small companion that follows your cursor.</p>
+    <div class="bubble"><i></i><span id="say">SELECT * FROM ahmed;</span></div>
+  </div>
+  <div class="stage"><canvas id="pet" width="320" height="320" aria-label="Pixel companion"></canvas><div class="plate">move the cursor — it follows</div></div>
+</div>
+<section>
+  <h2>Six years of screens people actually use.</h2>
+  <p>Enterprise web applications on Oracle APEX and PL/SQL: approval workflows, archiving, HR records, booking, insurance operations, and e-invoicing that has to pass the Egyptian Tax Authority.</p>
+  <p>Strong in APEX, SQL and PL/SQL tuning, REST API integration and Jasper Reports.</p>
+  <div class="stats"><div><b>6+</b><span>years building</span></div><div><b>3+</b><span>in Oracle APEX</span></div><div><b>6</b><span>systems shipped</span></div></div>
+</section>
+<script>
+(function(){
+  var c=document.getElementById('pet'),x=c.getContext('2d');
+  var S=20, GW=16, GH=16, PX=c.width/GW;
+  var px=GW/2, py=GH/2, tx=px, ty=py, t=0, blink=0;
+  var LINES=["SELECT * FROM ahmed;","I build APEX apps.","6+ years. Cairo.","PL/SQL is my language.","Available for work."];
+  var say=document.getElementById('say'), li=0;
+  setInterval(function(){li=(li+1)%LINES.length;say.textContent=LINES[li];},2600);
+  c.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width)*GW; ty=((e.clientY-r.top)/r.height)*GH;
+  });
+  // 16x16 sprite: 1 body, 2 eye, 3 accent, 4 lime
+  function sprite(){
+    var g=[]; for(var i=0;i<GH;i++){g.push(new Array(GW).fill(0));}
+    function box(x0,y0,w,h,v){for(var y=y0;y<y0+h;y++)for(var xx=x0;xx<x0+w;xx++){if(g[y]&&g[y][xx]!==undefined)g[y][xx]=v;}}
+    box(4,5,8,7,1);           // head
+    box(5,12,6,3,1);          // body
+    box(3,6,1,4,3); box(12,6,1,4,3); // arms
+    box(6,3,4,2,1);           // antenna base
+    box(7,1,2,2,4);           // antenna tip
+    box(6,7,1,1,2); box(9,7,1,1,2);  // eyes
+    box(6,10,4,1,3);          // mouth
+    box(5,15,2,1,3); box(9,15,2,1,3); // feet
+    return g;
+  }
+  var G=sprite();
+  function draw(){
+    t+=0.05; blink=(Math.sin(t*1.7)>0.985)?1:0;
+    px+=(tx-px)*0.12; py+=(ty-py)*0.12;
+    var bob=Math.sin(t*2)*0.45;
+    x.clearRect(0,0,c.width,c.height);
+    var ox=Math.round((px-GW/2)*PX), oy=Math.round((py-GH/2+bob)*PX);
+    for(var y=0;y<GH;y++)for(var xx=0;xx<GW;xx++){
+      var v=G[y][xx]; if(!v) continue;
+      if(blink && y===7 && (xx===6||xx===9)) continue;
+      x.fillStyle = v===1?'#F1EDE4': v===2?'#08080A': v===3?'#E24E2B':'#C8F169';
+      x.fillRect(ox+xx*PX, oy+y*PX, PX-1, PX-1);
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script></body></html>
