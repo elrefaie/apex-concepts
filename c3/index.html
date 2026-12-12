@@ -103,7 +103,8 @@ section p{color:#B5B0A6;font-weight:300;line-height:1.7;margin:0 0 12px;max-widt
       var gx=tx + Math.cos(ang)*push + Math.sin(t+cl.seed*6)*force*8;
       var gy=ty + Math.sin(ang)*push + Math.cos(t*0.8+cl.seed*5)*force*8;
       cl.x+=(gx-cl.x)*0.16; cl.y+=(gy-cl.y)*0.16;
-      x.drawImage(img, cl.q*cw, cl.r*ch, cw, ch, cl.x+1, cl.y+1, cw-2, ch-2);
+      var sw=img.naturalWidth/COLS, sh=img.naturalHeight/ROWS;
+      x.drawImage(img, cl.q*sw, cl.r*sh, sw, sh, cl.x+1, cl.y+1, cw-2, ch-2);
       if(force>0.12){
         x.fillStyle='rgba(255,59,31,'+(force*0.85).toFixed(2)+')';
         x.fillRect(cl.x+1,cl.y+1,cw-2,ch-2);
